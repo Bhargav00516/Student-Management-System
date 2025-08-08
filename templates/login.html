@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Login - Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #1a1a1a; /* Solid dark black */
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Subtle Background Animation */
+        .bg-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.8) 80%);
+            animation: pulse 15s infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        /* Login Container */
+        .login-container {
+            background: rgba(30, 30, 30, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.8s ease-out;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-container:hover {
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .login-container h1 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .login-container h1 .highlight {
+            color: #007bff;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+            position: relative;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #d1d5db;
+            margin-bottom: 8px;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            font-size: 15px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group select {
+            appearance: none;
+            background: rgba(255, 255, 255, 0.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 12px center;
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: #2d2d2d;
+            color: #ffffff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Toggle Password */
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #d1d5db;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .toggle-password:hover {
+            color: #007bff;
+        }
+
+        /* Submit Button */
+        .form-group input[type="submit"] {
+            background: linear-gradient(90deg, #007bff, #00c4ff);
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 8px;
+            width: 100%;
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input[type="submit"]:hover {
+            background: linear-gradient(90deg, #0056b3, #0099cc);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        /* Error Styling */
+        .error {
+            color: #ef4444;
+            font-size: 14px;
+            margin-top: 15px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .error.show {
+            opacity: 1;
+        }
+
+        /* Student Link */
+        .student-link {
+            margin-top: 20px;
+        }
+
+        .student-link a {
+            color: #007bff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .student-link a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #007bff;
+            bottom: -4px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        .student-link a:hover::after {
+            width: 100%;
+        }
+
+        .student-link a:hover {
+            color: #0056b3;
+        }
+
+        /* Copyright Styling */
+        .copyright {
+            margin-top: 20px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 25px;
+                max-width: 90%;
+            }
+
+            .login-container h1 {
+                font-size: 26px;
+            }
+
+            .copyright {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-overlay"></div>
+    <div class="login-container">
+        <h1>L<span class="highlight">OG</span>IN</h1>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="role">Role</label>
+                <select id="role" required>
+                    <option value="admin">Admin</option>
+                    <option value="hod">HOD</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="student_id">Username</label>
+                <input type="text" id="student_id" placeholder="Enter your username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+                <span class="toggle-password" onclick="togglePassword()">
+                    <i class="fas fa-eye"></i>
+                </span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Login">
+            </div>
+        </form>
+        <div class="error" id="error"></div>
+        <div class="student-link">
+            <a href="/loginstudent">Student? Click Here</a>
+        </div>
+        <div class="copyright">© BHARGAV-KALYAN-AASEESH</div>
+    </div>
+
+    <script>
+        // Hardcoded Credentials
+        const adminEmail = "CSEB@RECORD";
+        const adminPassword = "CSEB@RECORDENTRY";
+        const hodEmail = "HOD@CSE";
+        const hodPassword = "HODENTRY";
+
+        // Login Validation
+        function validateLogin(event) {
+            event.preventDefault(); // Prevent form submission
+
+            const role = document.getElementById('role').value;
+            const studentId = document.getElementById('student_id').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const errorDiv = document.getElementById('error');
+
+            errorDiv.classList.remove("show");
+            errorDiv.textContent = "";
+
+            let isValid = false;
+            let redirectUrl = '';
+
+            if (role === "admin" && studentId === adminEmail && password === adminPassword) {
+                isValid = true;
+                redirectUrl = '/home';
+            } else if (role === "hod" && studentId === hodEmail && password === hodPassword) {
+                isValid = true;
+                redirectUrl = '/hod';
+            }
+
+            if (isValid) {
+                errorDiv.textContent = "Login successful!";
+                errorDiv.style.color = "#10b981"; // Green for success
+                errorDiv.classList.add("show");
+                setTimeout(() => {
+                    window.location.href = redirectUrl; // Redirect after delay
+                }, 1000);
+            } else {
+                errorDiv.textContent = "Invalid credentials. Please try again.";
+                errorDiv.classList.add("show");
+            }
+        }
+
+        // Toggle Password Visibility
+        function togglePassword() {
+            const passwordField = document.getElementById('password');
+            const toggleIcon = document.querySelector(".toggle-password i");
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                toggleIcon.classList.remove("fa-eye");
+                toggleIcon.classList.add("fa-eye-slash");
+            } else {
+                passwordField.type = "password";
+                toggleIcon.classList.remove("fa-eye-slash");
+                toggleIcon.classList.add("fa-eye");
+            }
+        }
+
+        // Event Listener
+        document.getElementById('login-form').addEventListener('submit', validateLogin);
+    </script>
+</body>
+</html>

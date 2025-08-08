@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: black;
+            color: white;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .header {
+            width: 100%;
+            background-color: #333;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .header h2 {
+            margin: 0;
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .logout-btn {
+            background-color: black; /* Changed color */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 8px 16px;
+            transition: background-color 0.3s ease;
+            position: absolute;
+            right: 40px; /* Adjusted position */
+        }
+
+        .logout-btn:hover {
+            background-color: darkred;
+        }
+
+        .content {
+            margin-top: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+        }
+
+        .icon-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .icon img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .icon img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .more-icon {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .more-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 600px) {
+            .icon img {
+                width: 100px;
+                height: 100px;
+            }
+            .icon-container {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>Student Details (Sub) for Batch 2023-2027</h2>
+        <button class="logout-btn" onclick="logout()" role="button" aria-label="Logout">Logout</button>
+    </div>
+
+    <div class="content">
+        <div class="icon-container">
+            <div class="icon">
+                <a href="/icon1" aria-label="View Attendance">
+                    <img src="https://static.vecteezy.com/system/resources/previews/020/818/268/original/attendance-icon-design-free-vector.jpg" alt="Attendance Icon">
+                </a>
+                <p>Attendance</p>
+            </div>
+            <div class="icon">
+                <a href="/icon2" aria-label="View Communication Skills">
+                    <img src="https://d2gg9evh47fn9z.cloudfront.net/800px_COLOURBOX18824205.jpg" alt="Communication Skills Icon">
+                </a>
+                <p>Communication Skills</p>
+            </div>
+            <div class="icon">
+                <a href="/icon3" aria-label="View Examination Performance">
+                    <img src="https://freepngimg.com/thumb/paper_sheet/50192-9-exam-image-hq-image-free-png.png" alt="Examination Performance Icon">
+                </a>
+                <p>Examination Performance</p>
+            </div>
+            <div class="icon">
+                <a href="/icon4" aria-label="View Blood Group">
+                    <img src="https://img.freepik.com/premium-vector/blood-plus_1007853-385.jpg" alt="Blood Group Icon">
+                </a>
+                <p>Blood Group</p>
+            </div>
+            <div class="icon">
+                <a href="/icon5" aria-label="View Good At">
+                    <img src="https://thumbs.dreamstime.com/b/good-word-frame-icon-graphic-symbol-ads-promotions-e-commerce-sticker-messenger-line-tag-apps-sites-printed-products-184076527.jpg" alt="Good At Icon">
+                </a>
+                <p>Good At</p>
+            </div>
+            <div class="icon">
+                <a href="/icon6" aria-label="View Contact Student">
+                    <img src="https://static.vecteezy.com/system/resources/previews/017/395/385/original/google-contacts-icon-free-png.png" alt="Contact Student Icon">
+                </a>
+                <p>Contact Student</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        &copy; 2025 Student Performance Dashboard | All rights reserved
+    </footer>
+    <a href="helpdesk" aria-label="View Contact Student">
+    <img src="https://img.icons8.com/ios-filled/50/ffffff/more.png" alt="More Icon" class="more-icon" onclick="window.location.href='helpdesk.html'" aria-label="More">
+    </a>
+    <script>
+        function logout() {
+            const confirmLogout = confirm("Are you sure you want to log out?");
+            if (confirmLogout) {
+                alert("You have been logged out.");
+                window.location.href = '/';
+            }
+        }
+    </script>
+</body>
+</html>

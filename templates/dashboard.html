@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #1f4037, #99f2c8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .dashboard-container {
+            width: 80%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            color: #fff;
+        }
+        .section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="section">
+            <h2>Personal Details</h2>
+            <ul>
+                <li><strong>Name:</strong> {{ user['Name'] }}</li>
+                <li><strong>ID:</strong> {{ user['ID'] }}</li>
+                <li><strong>Student Mobile:</strong> {{ user['StudentMobile'] }}</li>
+                <li><strong>Father Name:</strong> {{ user['FatherName'] }}</li>
+                <li><strong>Father Mobile:</strong> {{ user['FatherMobile'] }}</li>
+                <li><strong>Student Email:</strong> {{ user['StudentEmail'] }}</li>
+                <li><strong>Date of Birth:</strong> {{ user['dob'] }}</li>
+                <li><strong>Address:</strong> {{ user['address'] }}</li>
+                <li><strong>Blood Group:</strong> {{ user['blood_group'] }}</li>
+            </ul>
+        </div>
+        <div class="section">
+            <h2>Educational Details</h2>
+            <ul>
+                <li><strong>Course:</strong> {{ user['course'] }}</li>
+                <li><strong>Fee Status:</strong> {{ user['fee_status'] }}</li>
+                <li><strong>Programming Language:</strong> {{ user['programming_language'] }}</li>
+                <li><strong>Sport:</strong> {{ user['sport'] }}</li>
+            </ul>
+        </div>
+        <div class="section">
+            <h2>Important Info</h2>
+            <ul>
+                <li><strong>Communication Skill:</strong> {{ student['communication_skill'] }}</li>
+                <li><strong>Attendance Percentage:</strong> {{ student['attendance_percentage'] }}</li>
+                <li><strong>Examination Grade (Sem 3):</strong> {{ student['examination_grade'] }}</li>
+            </ul>
+        </div>
+        <div class="section">
+            <h2>Notifications</h2>
+            <p>No notifications available.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center">Student Attendance</h2>
+
+        <!-- Semester Selection Dropdown -->
+        <div class="mt-4">
+            <h4>Select Semester</h4>
+            <select class="form-control" id="semester_select">
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+            </select>
+            <button id="getTotalAttendance" class="btn btn-info mt-2">Get Attendance</button>
+        </div>
+
+        <!-- Attendance Records Table -->
+        <h3 class="mt-5">Attendance Records</h3>
+        <table class="table table-bordered" id="attendanceTable">
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Attendance Percentage</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Attendance records will be dynamically inserted here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Function to fetch attendance data for the selected semester
+        function fetchAttendanceData() {
+            const semester = document.getElementById('semester_select').value;
+            fetch(`/get_attendance?semester=${semester}`)
+                .then(response => response.json())
+                .then(data => {
+                    const tableBody = document.querySelector('#attendanceTable tbody');
+                    tableBody.innerHTML = '';  // Clear current table data
+                    data.forEach(record => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${record.student_id}</td>
+                            <td>${record.name}</td>
+                            <td>
+                                <input type="number" class="form-control attendance-input" value="${record.attendance_percentage}" data-id="${record.student_id}" data-semester="${semester}">
+                            </td>
+                            <td>
+                                <button class="btn btn-success save-btn" data-id="${record.student_id}" data-semester="${semester}">Save</button>
+                            </td>
+                        `;
+                        tableBody.appendChild(row);
+                    });
+
+                    // Attach event listener to save buttons
+                    document.querySelectorAll('.save-btn').forEach(button => {
+                        button.addEventListener('click', function () {
+                            updateAttendance(this);
+                        });
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching attendance data:', error);
+                });
+        }
+
+        // Function to update attendance in the database
+        function updateAttendance(button) {
+            const studentId = button.getAttribute('data-id');
+            const semester = button.getAttribute('data-semester');
+            const attendanceInput = document.querySelector(`.attendance-input[data-id="${studentId}"][data-semester="${semester}"]`);
+            const updatedAttendance = attendanceInput.value;
+
+            fetch('/update_attendance', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    student_id: studentId,
+                    semester: semester,
+                    attendance_percentage: updatedAttendance
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert('Attendance updated successfully!');
+                } else {
+                    alert('Failed to update attendance.');
+                }
+            })
+            .catch(error => {
+                console.error('Error updating attendance:', error);
+            });
+        }
+
+        // Add event listener for semester selection
+        document.getElementById('getTotalAttendance').addEventListener('click', fetchAttendanceData);
+    </script>
+</body>
+</html>

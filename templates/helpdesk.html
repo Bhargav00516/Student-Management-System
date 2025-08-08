@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Features</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-sky-200 h-screen flex justify-center items-center">
+  <div class="w-3/4 text-center">
+    <h1 class="text-4xl font-bold text-sky-900 mb-8">More...</h1>
+
+    <!-- Flexbox container to center the cards -->
+    <div class="flex justify-center items-center space-x-8">
+      <!-- Prediction System Card -->
+      <a href="/aiassist" class="bg-sky-300 hover:bg-sky-400 p-12 rounded-2xl shadow-lg transition-transform transform hover:scale-110 w-96">
+        <h2 class="text-2xl font-semibold text-sky-900">Grade predictor</h2>
+        <p class="text-base">These are just predicted grades by AI.</p>
+      </a>
+      
+      <!-- Students Expected to be Detained Card -->
+      <a href="/detained" class="bg-sky-300 hover:bg-sky-400 p-12 rounded-2xl shadow-lg transition-transform transform hover:scale-110 w-96">
+        <h2 class="text-2xl font-semibold text-red-600">STUDENTS</h2>
+        <p class="text-base">Suspected to be detained.</p>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Grade Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 450px;
+            margin: 100px auto;
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+        label {
+            font-weight: bold;
+            color: #555;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            background: #e8f0fe;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 18px;
+            color: #333;
+        }
+        .error {
+            color: red;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Grade Predictor</h2>
+    <form id="predictForm">
+        <label for="student_id">Enter Student ID:</label>
+        <input type="number" id="student_id" name="student_id" required>
+
+        <label for="model_name">Choose Model:</label>
+        <select id="model_name" name="model_name">
+            <option value="random_forest">Random Forest</option>
+            <option value="logistic_regression">Logistic Regression</option>
+            <option value="decision_tree">Decision Tree</option>
+            <option value="knn">K-Nearest Neighbors</option>
+            <option value="gradient_boosting">Gradient Boosting</option>
+            <option value="linear_regression">Linear Regression</option> <!-- Added here -->
+        </select>
+
+        <button type="submit">Predict Grade</button>
+    </form>
+
+    <div class="result" id="result" style="display: none;"></div>
+    <div class="error" id="error" style="display: none;"></div>
+</div>
+
+<script>
+    document.getElementById('predictForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const student_id = document.getElementById('student_id').value;
+        const model_name = document.getElementById('model_name').value;
+
+        fetch('/predict', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: `student_id=${student_id}&model_name=${model_name}`
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                document.getElementById('result').style.display = 'none';
+                document.getElementById('error').style.display = 'block';
+                document.getElementById('error').innerText = data.error;
+            } else {
+                document.getElementById('error').style.display = 'none';
+                document.getElementById('result').style.display = 'block';
+                document.getElementById('result').innerHTML = `
+                    <strong>${data.student_name}</strong>'s predicted grade is 
+                    <span style="color:green;">${data.predicted_grade}</span>.
+                `;
+            }
+        })
+        .catch(error => {
+            document.getElementById('error').style.display = 'block';
+            document.getElementById('error').innerText = 'Error predicting grade.';
+        });
+    });
+</script>
+
+</body>
+</html>
